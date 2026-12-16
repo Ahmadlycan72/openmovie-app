@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenMovie</string>
+
+    <!-- آدرس شروع اپ. برای سرور/دامنهٔ شخصی بعداً همین و torrent_player_url و allowed_hosts را عوض کن -->
+    <string name="start_url" translatable="false">https://ahmadlycan72.github.io/openmovie/</string>
+    <string name="torrent_player_url" translatable="false">https://ahmadlycan72.github.io/openmovie-torrent/</string>
+
+    <!-- دامنه‌هایی که داخل خود اپ باز می‌شوند (سایت و پخش‌کنندهٔ تورنت) -->
+    <string-array name="allowed_hosts" translatable="false">
+        <item>ahmadlycan72.github.io</item>
+    </string-array>
+</resources>

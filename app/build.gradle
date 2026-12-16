@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+def vCode = (project.findProperty("versionCode") ?: "1").toString().toInteger()
+def vName = (project.findProperty("versionName") ?: "1.0.0").toString()
+def keystorePath = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace 'ir.ahmadlycan.openmovie'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ir.ahmadlycan.openmovie"
+        minSdk 24
+        targetSdk 34
+        versionCode vCode
+        versionName vName
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
+
+dependencies {
+    // بدون وابستگی خارجی؛ فقط کتابخانه‌های خود اندروید (WebView، DownloadManager و ...)
+}

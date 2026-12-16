@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+app/build/
+local.properties
+*.apk
+*.aab
+
+# کلیدهای امضا هرگز داخل مخزن نمی‌روند (فقط در Secrets گیت‌هاب و پوشهٔ محلی)
+keystore/
+*.jks
+*.p12
+*.pfx
+*.keystore
+*.pem
+*.env
+.env
